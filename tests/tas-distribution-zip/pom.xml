@@ -9,10 +9,11 @@
   <parent>
     <groupId>org.alfresco</groupId>
     <artifactId>content-repository-community-tests</artifactId>
-    <version>26.3.0-A.35-SNAPSHOT</version>
+    <version>27.1.0-A.1-SNAPSHOT</version>
   </parent>
 
   <properties>
+    <dependency.assertj-core.version>3.27.7</dependency.assertj-core.version>
     <suiteXmlFile>${project.basedir}/src/test/resources/distribution-suite.xml</suiteXmlFile>
   </properties>
 
@@ -20,7 +21,7 @@
     <dependency>
       <groupId>org.assertj</groupId>
       <artifactId>assertj-core</artifactId>
-      <version>3.26.3</version>
+      <version>${dependency.assertj-core.version}</version>
       <scope>test</scope>
     </dependency>
     <dependency>
