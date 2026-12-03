@@ -9,11 +9,11 @@
         <groupId>org.alfresco</groupId>
         <artifactId>alfresco-community-repo</artifactId>
         <relativePath>../alfresco-community-repo/pom.xml</relativePath>
-        <version>27.1.0.1</version>
+        <version>27.1.0.6-SNAPSHOT</version>
     </parent>
 
     <properties>
-        <dependency.alfresco-community-repo.version>27.1.0.1</dependency.alfresco-community-repo.version>
+        <dependency.alfresco-community-repo.version>27.1.0.6-SNAPSHOT</dependency.alfresco-community-repo.version>
         <dependency.alfresco-community-share.version>27.1.0.1</dependency.alfresco-community-share.version>
         <dependency.acs-packaging.version>26.3.0</dependency.acs-packaging.version> <!-- for Share distribution zip -->
 
