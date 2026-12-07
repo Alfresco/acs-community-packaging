@@ -14,7 +14,6 @@
 
     <properties>
         <suiteXmlFile>${project.basedir}/src/test/resources/integration-suite.xml</suiteXmlFile>
-        <dependency.groovy.version>3.0.22</dependency.groovy.version>
     </properties>
 
     <dependencies>
@@ -46,12 +45,6 @@
         <dependency>
             <groupId>com.sun.mail</groupId>
             <artifactId>jakarta.mail</artifactId>
-        </dependency>
-
-        <dependency>
-            <groupId>org.codehaus.groovy</groupId>
-            <artifactId>groovy</artifactId>
-            <version>${dependency.groovy.version}</version>
         </dependency>
 
         <!-- FTP -->
