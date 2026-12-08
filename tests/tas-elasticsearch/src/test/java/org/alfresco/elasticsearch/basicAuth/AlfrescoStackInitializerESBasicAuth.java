@@ -71,7 +71,7 @@ public class AlfrescoStackInitializerESBasicAuth extends AlfrescoStackInitialize
                 {"cluster_permissions": ["cluster_all", "cluster_composite_ops"],
                  "index_permissions": [
                    {"index_patterns": ["%s"], "allowed_actions": ["*"]},
-                   {"index_patterns": ["*"], "allowed_actions": ["indices:admin/get", "indices:admin/create"]}]}
+                   {"index_patterns": ["*"], "allowed_actions": ["indices:admin/get", "indices:admin/create", "indices:data/read/get"]}]}
                 """.formatted(CUSTOM_ALFRESCO_INDEX));
         putSecurityResource(baseUrl + "/internalusers/" + SEARCH_ENGINE_USERNAME, """
                 {"password": "%s", "backend_roles": ["all_access"], "description": "New user for testing purposes"}
