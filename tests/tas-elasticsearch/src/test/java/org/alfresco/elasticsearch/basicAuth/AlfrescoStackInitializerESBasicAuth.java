@@ -26,8 +26,16 @@
 package org.alfresco.elasticsearch.basicAuth;
 
 import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.nio.charset.StandardCharsets;
+import java.util.Base64;
 
 import org.testcontainers.containers.GenericContainer;
+import org.testcontainers.containers.wait.strategy.Wait;
 
 import org.alfresco.tas.AlfrescoStackInitializer;
 import org.alfresco.tas.SearchEngineType;
@@ -40,8 +48,9 @@ public class AlfrescoStackInitializerESBasicAuth extends AlfrescoStackInitialize
 
     // Default Elasticsearch credentials
     private static final String SEARCH_ENGINE_USERNAME = "elastic";
-    private static final String SEARCH_ENGINE_PASSWORD = "bob123"; // pragma: allowlist secret
+    private static final String SEARCH_ENGINE_PASSWORD = "Alfresco-Test-1!";
     private static final String OPENSEARCH_TEST_ROLE = "test_role";
+    private static final String OPENSEARCH_ADMIN_USERNAME = "admin";
 
     @Override
     public void configureSecuritySettings(GenericContainer searchEngineContainer)
@@ -56,86 +65,49 @@ public class AlfrescoStackInitializerESBasicAuth extends AlfrescoStackInitialize
 
     private void configureNewUser(GenericContainer opensearchContainer)
     {
+        String baseUrl = "http://" + opensearchContainer.getHost() + ":" + opensearchContainer.getMappedPort(9200) + "/_plugins/_security/api";
+
+        putSecurityResource(baseUrl + "/roles/" + OPENSEARCH_TEST_ROLE, """
+                {"cluster_permissions": ["cluster_all", "cluster_composite_ops"],
+                 "index_permissions": [{"index_patterns": ["%s"], "allowed_actions": ["*"]}]}
+                """.formatted(CUSTOM_ALFRESCO_INDEX));
+        putSecurityResource(baseUrl + "/internalusers/" + SEARCH_ENGINE_USERNAME, """
+                {"password": "%s", "backend_roles": ["all_access"], "description": "New user for testing purposes"}
+                """.formatted(SEARCH_ENGINE_PASSWORD));
+        putSecurityResource(baseUrl + "/rolesmapping/" + OPENSEARCH_TEST_ROLE, """
+                {"users": ["%s"]}
+                """.formatted(SEARCH_ENGINE_USERNAME));
+    }
+
+    private void putSecurityResource(String url, String json)
+    {
+        HttpRequest request = HttpRequest.newBuilder(URI.create(url))
+                .header("Authorization", basicAuth(OPENSEARCH_ADMIN_USERNAME, SEARCH_ENGINE_PASSWORD))
+                .header("Content-Type", "application/json")
+                .PUT(HttpRequest.BodyPublishers.ofString(json))
+                .build();
         try
         {
-            // Using password hash for setting up test only
-            String passwordHash = hashPassword(opensearchContainer, SEARCH_ENGINE_PASSWORD);
-
-            addNewUser(opensearchContainer, SEARCH_ENGINE_USERNAME, passwordHash);
-            addNewRole(opensearchContainer, OPENSEARCH_TEST_ROLE, CUSTOM_ALFRESCO_INDEX);
-            addNewRoleMapping(opensearchContainer, OPENSEARCH_TEST_ROLE, SEARCH_ENGINE_USERNAME);
-            applyNewSecurityConfigs(opensearchContainer);
+            HttpResponse<String> response = HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
+            if (response.statusCode() / 100 != 2)
+            {
+                throw new IllegalStateException("PUT " + url + " failed with " + response.statusCode() + ": " + response.body());
+            }
         }
-        catch (IOException | InterruptedException e)
+        catch (IOException e)
         {
-            e.printStackTrace();
+            throw new UncheckedIOException(e);
+        }
+        catch (InterruptedException e)
+        {
+            Thread.currentThread().interrupt();
+            throw new IllegalStateException(e);
         }
     }
 
-    private String hashPassword(GenericContainer opensearchContainer, String password) throws IOException, InterruptedException
+    private static String basicAuth(String username, String password)
     {
-        return opensearchContainer.execInContainer("/usr/share/opensearch/plugins/opensearch-security/tools/hash.sh", "-p", password)
-                .getStdout().strip();
-    }
-
-    private void applyNewSecurityConfigs(GenericContainer opensearchContainer) throws IOException, InterruptedException
-    {
-        opensearchContainer.execInContainer("sh", "-c", "/usr/share/opensearch/plugins/opensearch-security/tools/securityadmin.sh " +
-                "-cd /usr/share/opensearch/config/opensearch-security " +
-                "-icl -nhnv " +
-                "-cert /usr/share/opensearch/config/kirk.pem " +
-                "-cacert /usr/share/opensearch/config/root-ca.pem " +
-                "-key /usr/share/opensearch/config/kirk-key.pem");
-    }
-
-    private void addNewRoleMapping(GenericContainer opensearchContainer, String role, String username) throws IOException, InterruptedException
-    {
-        opensearchContainer.execInContainer(
-                "sh", "-c", "echo '\n\n" + newOpensearchRoleMapping(role, username) + "' >> /usr/share/opensearch/config/opensearch-security/roles_mapping.yml");
-    }
-
-    private void addNewRole(GenericContainer opensearchContainer, String role, String index) throws IOException, InterruptedException
-    {
-        opensearchContainer.execInContainer(
-                "sh", "-c", "echo '\n\n" + newOpensearchRule(role, index) + "' >> /usr/share/opensearch/config/opensearch-security/roles.yml");
-    }
-
-    private void addNewUser(GenericContainer opensearchContainer, String username, String passwordHash) throws IOException, InterruptedException
-    {
-        opensearchContainer.execInContainer(
-                "sh", "-c", "echo '\n\n" + newOpensearchUser(username, passwordHash) + "' >> /usr/share/opensearch/config/opensearch-security/internal_users.yml");
-    }
-
-    private String newOpensearchUser(String username, String passwordHash)
-    {
-        return username + ":\n" +
-                "  hash: \"" + passwordHash + "\"\n" +
-                "  reserved: false\n" +
-                "  backend_roles:\n" +
-                "  - \"all_access\"\n" +
-                "  description: \"New user for testing purposes\"";
-    }
-
-    private String newOpensearchRule(String role, String indexName)
-    {
-        return role + ":\n" +
-                "  cluster_permissions:\n" +
-                "    - cluster_all\n" +
-                "  index_permissions:\n" +
-                "    - index_patterns:\n" +
-                "      - \"" + indexName + "\"\n" +
-                "      - \"alfresco-reindex-state\"\n" +
-                "      - \"alfresco-reindex-dead-letter\"\n" +
-                "      allowed_actions:\n" +
-                "        - \"*\"\n";
-    }
-
-    private String newOpensearchRoleMapping(String role, String user)
-    {
-        return role + ":\n" +
-                "  reserved: true\n" +
-                "  users:\n" +
-                "  - \"" + user + "\"";
+        return "Basic " + Base64.getEncoder().encodeToString((username + ":" + password).getBytes(StandardCharsets.UTF_8));
     }
 
     @Override
@@ -157,7 +129,13 @@ public class AlfrescoStackInitializerESBasicAuth extends AlfrescoStackInitialize
         {
             return super.createOpensearchContainer()
                     .withEnv("plugins.security.disabled", "false")
-                    .withEnv("plugins.security.ssl.http.enabled", "false");
+                    .withEnv("OPENSEARCH_INITIAL_ADMIN_PASSWORD", SEARCH_ENGINE_PASSWORD)
+                    .withEnv("DISABLE_INSTALL_DEMO_CONFIG", "false")
+                    .withEnv("plugins.security.ssl.http.enabled", "false")
+                    // Port 9200 opens before the security index is ready; admin login only succeeds once it is.
+                    .waitingFor(Wait.forHttp("/")
+                            .withBasicCredentials(OPENSEARCH_ADMIN_USERNAME, SEARCH_ENGINE_PASSWORD)
+                            .forStatusCode(200));
         }
         else
         {
