@@ -77,8 +77,6 @@ function remoteBranchExists() {
   local BRANCH="${2}"
 
   git ls-remote --exit-code --heads "https://${AUTH}${REMOTE_REPO}" "${BRANCH}" &>/dev/null
-
-  return "${RESULT}"
 }
 
 function identifyUpstreamSourceBranch() {
