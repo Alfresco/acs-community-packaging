@@ -7,7 +7,7 @@
     <parent>
         <groupId>org.alfresco</groupId>
         <artifactId>alfresco-dev-community-tomcat-env</artifactId>
-        <version>27.1.0-A.2-SNAPSHOT</version>
+        <version>27.1.0-A.3-SNAPSHOT</version>
     </parent>
 
     <properties>
@@ -63,7 +63,7 @@
                 <artifactId>cargo-maven3-plugin</artifactId>
                 <configuration>
                     <container>
-                        <containerId>tomcat10x</containerId>
+                        <containerId>tomcat11x</containerId>
                         <type>embedded</type>
                         <log>target/cargo.log</log>
                         <systemProperties>
