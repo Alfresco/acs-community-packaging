@@ -16,7 +16,6 @@ on:
   workflow_dispatch:
 
 env:
-  JAVA_VERSION: "21"
   DOCKERHUB_PASSWORD: ${{ secrets.DOCKER_PASSWORD }}
   DOCKERHUB_USERNAME: ${{ secrets.DOCKER_USERNAME }}
   GITHUB_ACTIONS_DEPLOY_TIMEOUT: 60
@@ -36,15 +35,13 @@ jobs:
       !contains(github.event.head_commit.message, '[skip tests]')
     steps:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
-      - uses: Alfresco/alfresco-build-tools/.github/actions/get-build-info@ac0009fd55b474dbf50864caa4f9da36a41e5ffe # v18.21.2
-      - uses: Alfresco/alfresco-build-tools/.github/actions/free-hosted-runner-disk-space@ac0009fd55b474dbf50864caa4f9da36a41e5ffe # v18.21.2
-      - uses: Alfresco/alfresco-build-tools/.github/actions/setup-java-build@ac0009fd55b474dbf50864caa4f9da36a41e5ffe # v18.21.2
-        with:
-          java-version: ${{ env.JAVA_VERSION }}
-      - uses: Alfresco/alfresco-build-tools/.github/actions/cloudsmith-auth@2fb68b82ad8ffd30088b5977da32d011af40f6ef # v19.13.1
+      - uses: Alfresco/alfresco-build-tools/.github/actions/get-build-info@89f740b969c2bbea6e99ecb57a6a68b5eb3a4342 # v19.17.0
+      - uses: Alfresco/alfresco-build-tools/.github/actions/free-hosted-runner-disk-space@89f740b969c2bbea6e99ecb57a6a68b5eb3a4342 # v19.17.0
+      - uses: Alfresco/alfresco-build-tools/.github/actions/setup-java-build@89f740b969c2bbea6e99ecb57a6a68b5eb3a4342 # v19.17.0
+      - uses: Alfresco/alfresco-build-tools/.github/actions/cloudsmith-auth@89f740b969c2bbea6e99ecb57a6a68b5eb3a4342 # v19.17.0
         with:
           oidc-namespace: ${{ vars.CLOUDSMITH_NAMESPACE }}
-      - uses: Alfresco/alfresco-build-tools/.github/actions/pre-commit@ac0009fd55b474dbf50864caa4f9da36a41e5ffe # v18.21.2
+      - uses: Alfresco/alfresco-build-tools/.github/actions/pre-commit@89f740b969c2bbea6e99ecb57a6a68b5eb3a4342 # v19.17.0
 
   tas_tests:
     name: ${{ matrix.testSuite }} TAS tests
@@ -105,11 +102,9 @@ jobs:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
         with:
           token: ${{ steps.app-token.outputs.token }}
-      - uses: Alfresco/alfresco-build-tools/.github/actions/get-build-info@ac0009fd55b474dbf50864caa4f9da36a41e5ffe # v18.21.2
-      - uses: Alfresco/alfresco-build-tools/.github/actions/setup-java-build@ac0009fd55b474dbf50864caa4f9da36a41e5ffe # v18.21.2
-        with:
-          java-version: ${{ env.JAVA_VERSION }}
-      - uses: Alfresco/alfresco-build-tools/.github/actions/cloudsmith-auth@2fb68b82ad8ffd30088b5977da32d011af40f6ef # v19.13.1
+      - uses: Alfresco/alfresco-build-tools/.github/actions/get-build-info@89f740b969c2bbea6e99ecb57a6a68b5eb3a4342 # v19.17.0
+      - uses: Alfresco/alfresco-build-tools/.github/actions/setup-java-build@89f740b969c2bbea6e99ecb57a6a68b5eb3a4342 # v19.17.0
+      - uses: Alfresco/alfresco-build-tools/.github/actions/cloudsmith-auth@89f740b969c2bbea6e99ecb57a6a68b5eb3a4342 # v19.17.0
         with:
           oidc-namespace: ${{ vars.CLOUDSMITH_NAMESPACE }}
       - name: "Init"
@@ -147,11 +142,9 @@ jobs:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
         with:
           token: ${{ steps.app-token.outputs.token }}
-      - uses: Alfresco/alfresco-build-tools/.github/actions/get-build-info@ac0009fd55b474dbf50864caa4f9da36a41e5ffe # v18.21.2
-      - uses: Alfresco/alfresco-build-tools/.github/actions/setup-java-build@ac0009fd55b474dbf50864caa4f9da36a41e5ffe # v18.21.2
-        with:
-          java-version: ${{ env.JAVA_VERSION }}
-      - uses: Alfresco/alfresco-build-tools/.github/actions/cloudsmith-auth@2fb68b82ad8ffd30088b5977da32d011af40f6ef # v19.13.1
+      - uses: Alfresco/alfresco-build-tools/.github/actions/get-build-info@89f740b969c2bbea6e99ecb57a6a68b5eb3a4342 # v19.17.0
+      - uses: Alfresco/alfresco-build-tools/.github/actions/setup-java-build@89f740b969c2bbea6e99ecb57a6a68b5eb3a4342 # v19.17.0
+      - uses: Alfresco/alfresco-build-tools/.github/actions/cloudsmith-auth@89f740b969c2bbea6e99ecb57a6a68b5eb3a4342 # v19.17.0
         with:
           oidc-namespace: ${{ vars.CLOUDSMITH_NAMESPACE }}
       - name: "Init"
@@ -189,12 +182,10 @@ jobs:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
         with:
           token: ${{ steps.app-token.outputs.token }}
-      - uses: Alfresco/alfresco-build-tools/.github/actions/get-build-info@ac0009fd55b474dbf50864caa4f9da36a41e5ffe # v18.21.2
-      - uses: Alfresco/alfresco-build-tools/.github/actions/free-hosted-runner-disk-space@ac0009fd55b474dbf50864caa4f9da36a41e5ffe # v18.21.2
-      - uses: Alfresco/alfresco-build-tools/.github/actions/setup-java-build@ac0009fd55b474dbf50864caa4f9da36a41e5ffe # v18.21.2
-        with:
-          java-version: ${{ env.JAVA_VERSION }}
-      - uses: Alfresco/alfresco-build-tools/.github/actions/cloudsmith-auth@2fb68b82ad8ffd30088b5977da32d011af40f6ef # v19.13.1
+      - uses: Alfresco/alfresco-build-tools/.github/actions/get-build-info@89f740b969c2bbea6e99ecb57a6a68b5eb3a4342 # v19.17.0
+      - uses: Alfresco/alfresco-build-tools/.github/actions/free-hosted-runner-disk-space@89f740b969c2bbea6e99ecb57a6a68b5eb3a4342 # v19.17.0
+      - uses: Alfresco/alfresco-build-tools/.github/actions/setup-java-build@89f740b969c2bbea6e99ecb57a6a68b5eb3a4342 # v19.17.0
+      - uses: Alfresco/alfresco-build-tools/.github/actions/cloudsmith-auth@89f740b969c2bbea6e99ecb57a6a68b5eb3a4342 # v19.17.0
         with:
           oidc-namespace: ${{ vars.CLOUDSMITH_NAMESPACE }}
       - name: "Build"
@@ -247,12 +238,10 @@ jobs:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
         with:
           token: ${{ steps.app-token.outputs.token }}
-      - uses: Alfresco/alfresco-build-tools/.github/actions/get-build-info@ac0009fd55b474dbf50864caa4f9da36a41e5ffe # v18.21.2
-      - uses: Alfresco/alfresco-build-tools/.github/actions/free-hosted-runner-disk-space@ac0009fd55b474dbf50864caa4f9da36a41e5ffe # v18.21.2
-      - uses: Alfresco/alfresco-build-tools/.github/actions/setup-java-build@ac0009fd55b474dbf50864caa4f9da36a41e5ffe # v18.21.2
-        with:
-          java-version: ${{ env.JAVA_VERSION }}
-      - uses: Alfresco/alfresco-build-tools/.github/actions/cloudsmith-auth@2fb68b82ad8ffd30088b5977da32d011af40f6ef # v19.13.1
+      - uses: Alfresco/alfresco-build-tools/.github/actions/get-build-info@89f740b969c2bbea6e99ecb57a6a68b5eb3a4342 # v19.17.0
+      - uses: Alfresco/alfresco-build-tools/.github/actions/free-hosted-runner-disk-space@89f740b969c2bbea6e99ecb57a6a68b5eb3a4342 # v19.17.0
+      - uses: Alfresco/alfresco-build-tools/.github/actions/setup-java-build@89f740b969c2bbea6e99ecb57a6a68b5eb3a4342 # v19.17.0
+      - uses: Alfresco/alfresco-build-tools/.github/actions/cloudsmith-auth@89f740b969c2bbea6e99ecb57a6a68b5eb3a4342 # v19.17.0
         with:
           oidc-namespace: ${{ vars.CLOUDSMITH_NAMESPACE }}
       - name: Set up QEMU
@@ -302,15 +291,13 @@ jobs:
           token: ${{ steps.app-token.outputs.token }}
       - name: "Create local release branch"
         run: git checkout -B "${{ github.ref_name }}"
-      - uses: Alfresco/alfresco-build-tools/.github/actions/env-load-from-yaml@ac0009fd55b474dbf50864caa4f9da36a41e5ffe # v18.21.2
+      - uses: Alfresco/alfresco-build-tools/.github/actions/env-load-from-yaml@89f740b969c2bbea6e99ecb57a6a68b5eb3a4342 # v19.17.0
         with:
           yml_path: .github/release-versions.yml
-      - uses: Alfresco/alfresco-build-tools/.github/actions/get-build-info@ac0009fd55b474dbf50864caa4f9da36a41e5ffe # v18.21.2
-      - uses: Alfresco/alfresco-build-tools/.github/actions/free-hosted-runner-disk-space@ac0009fd55b474dbf50864caa4f9da36a41e5ffe # v18.21.2
-      - uses: Alfresco/alfresco-build-tools/.github/actions/setup-java-build@ac0009fd55b474dbf50864caa4f9da36a41e5ffe # v18.21.2
-        with:
-          java-version: ${{ env.JAVA_VERSION }}
-      - uses: Alfresco/alfresco-build-tools/.github/actions/cloudsmith-auth@2fb68b82ad8ffd30088b5977da32d011af40f6ef # v19.13.1
+      - uses: Alfresco/alfresco-build-tools/.github/actions/get-build-info@89f740b969c2bbea6e99ecb57a6a68b5eb3a4342 # v19.17.0
+      - uses: Alfresco/alfresco-build-tools/.github/actions/free-hosted-runner-disk-space@89f740b969c2bbea6e99ecb57a6a68b5eb3a4342 # v19.17.0
+      - uses: Alfresco/alfresco-build-tools/.github/actions/setup-java-build@89f740b969c2bbea6e99ecb57a6a68b5eb3a4342 # v19.17.0
+      - uses: Alfresco/alfresco-build-tools/.github/actions/cloudsmith-auth@89f740b969c2bbea6e99ecb57a6a68b5eb3a4342 # v19.17.0
         with:
           oidc-namespace: ${{ vars.CLOUDSMITH_NAMESPACE }}
       - name: Set up QEMU
@@ -326,7 +313,7 @@ jobs:
         run: bash scripts/ci/verify_release_tag.sh
       - name: "Release"
         timeout-minutes: ${{ fromJSON(env.GITHUB_ACTIONS_DEPLOY_TIMEOUT) }}
-        uses: Alfresco/alfresco-build-tools/.github/actions/maven-release-slim@30c1953fd4ad6e52062d7eba444298fe1701d1df # v18.22.0
+        uses: Alfresco/alfresco-build-tools/.github/actions/maven-release-slim@89f740b969c2bbea6e99ecb57a6a68b5eb3a4342 # v19.17.0
         with:
           token: ${{ steps.app-token.outputs.token }}
           release-version: ${{ env.RELEASE_VERSION }}
@@ -338,14 +325,14 @@ jobs:
       - name: "Clean Maven cache"
         run: bash ./scripts/ci/cleanup_cache.sh
       - name: "Deploy core distribution to S3 Staging Bucket"
-        uses: Alfresco/alfresco-build-tools/.github/actions/s3-upload@a297ff6c5bf20c667047db658dd23f60241b270a # v18.28.0
+        uses: Alfresco/alfresco-build-tools/.github/actions/s3-upload@89f740b969c2bbea6e99ecb57a6a68b5eb3a4342 # v19.17.0
         with:
           aws-region: ${{ vars.AWS_STAGING_ARTIFACT_UPLOAD_REGION }}
           aws-role-arn: ${{ vars.AWS_STAGING_ARTIFACT_UPLOAD_ROLE_ARN }}
           source: ./deploy_dir
           destination: s3://${{ vars.AWS_STAGING_ARTIFACT_UPLOAD_BUCKET }}/alfresco-content-services-community/release/${{ env.BRANCH_NAME }}/${{ env.BUILD_NUMBER }}
       - name: "Deploy AGS distribution to S3 Staging Bucket"
-        uses: Alfresco/alfresco-build-tools/.github/actions/s3-upload@a297ff6c5bf20c667047db658dd23f60241b270a # v18.28.0
+        uses: Alfresco/alfresco-build-tools/.github/actions/s3-upload@89f740b969c2bbea6e99ecb57a6a68b5eb3a4342 # v19.17.0
         with:
           aws-region: ${{ vars.AWS_STAGING_ARTIFACT_UPLOAD_REGION }}
           aws-role-arn: ${{ vars.AWS_STAGING_ARTIFACT_UPLOAD_ROLE_ARN }}
@@ -368,12 +355,12 @@ jobs:
       github.event_name != 'pull_request'
     steps:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
-      - uses: Alfresco/alfresco-build-tools/.github/actions/env-load-from-yaml@ac0009fd55b474dbf50864caa4f9da36a41e5ffe # v18.21.2
+      - uses: Alfresco/alfresco-build-tools/.github/actions/env-load-from-yaml@89f740b969c2bbea6e99ecb57a6a68b5eb3a4342 # v19.17.0
         with:
           yml_path: .github/release-versions.yml
-      - uses: Alfresco/alfresco-build-tools/.github/actions/get-build-info@ac0009fd55b474dbf50864caa4f9da36a41e5ffe # v18.21.2
+      - uses: Alfresco/alfresco-build-tools/.github/actions/get-build-info@89f740b969c2bbea6e99ecb57a6a68b5eb3a4342 # v19.17.0
       - name: "Copy core distribution to S3 Release Bucket"
-        uses: Alfresco/alfresco-build-tools/.github/actions/s3-upload@a297ff6c5bf20c667047db658dd23f60241b270a # v18.28.0
+        uses: Alfresco/alfresco-build-tools/.github/actions/s3-upload@89f740b969c2bbea6e99ecb57a6a68b5eb3a4342 # v19.17.0
         with:
           aws-region: ${{ vars.AWS_RELEASE_ARTIFACT_UPLOAD_REGION }}
           aws-role-arn: ${{ vars.AWS_RELEASE_ARTIFACT_UPLOAD_ROLE_ARN }}
@@ -381,7 +368,7 @@ jobs:
           destination: s3://${{ vars.AWS_RELEASE_ARTIFACT_UPLOAD_BUCKET }}/release/community/${{ env.RELEASE_VERSION }}-build-${{ env.BUILD_NUMBER }}
           copy-props: none
       - name: "Copy AGS distribution to S3 Release Bucket"
-        uses: Alfresco/alfresco-build-tools/.github/actions/s3-upload@a297ff6c5bf20c667047db658dd23f60241b270a # v18.28.0
+        uses: Alfresco/alfresco-build-tools/.github/actions/s3-upload@89f740b969c2bbea6e99ecb57a6a68b5eb3a4342 # v19.17.0
         with:
           aws-region: ${{ vars.AWS_RELEASE_ARTIFACT_UPLOAD_REGION }}
           aws-role-arn: ${{ vars.AWS_RELEASE_ARTIFACT_UPLOAD_ROLE_ARN }}
