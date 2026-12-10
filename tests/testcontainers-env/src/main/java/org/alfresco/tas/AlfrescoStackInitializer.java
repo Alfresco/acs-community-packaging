@@ -240,6 +240,7 @@ public class AlfrescoStackInitializer implements ApplicationContextInitializer<C
                 .withExposedPorts(9200)
                 .withEnv("plugins.security.disabled", "true")
                 .withEnv("discovery.type", "single-node")
+                .withEnv("DISABLE_INSTALL_DEMO_CONFIG", "true")
                 .withEnv("OPENSEARCH_JAVA_OPTS", "-Xms2g -Xmx2g");
     }
 
